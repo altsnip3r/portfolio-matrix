@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kessya Wdanmylla | Portfólio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =========================================================
+       1. TELA INICIAL: ESCOLHA DAS PÍLULAS
+       ========================================================= -->
+  <main id="tela-escolha">
+    <header class="topo-escolha">
+      <span class="status">
+        <span class="ponto-status"></span>
+        SISTEMA ONLINE
+      </span>
+    </header>
+
+    <div class="bloco-titulo">
+      <div class="linha-titulo">
+        <h1 id="titulo-digitar">BEM-VINDO AO MEU PORTFÓLIO</h1>
+        <span class="cursor-terminal">|</span>
+      </div>
+    </div>
+
+    <div class="palco-escolha">
+      <img
+        id="foto-escolha"
+        src="fotos/kessya.png"
+        alt="Kessya Wdanmylla - Escolha sua pílula"
+        class="foto-escolha"
+      >
+
+      <!-- Botões posicionados diretamente sobre as duas mãos -->
+      <div class="container-acoes">
+        <button
+          type="button"
+          class="gatilho-mao mao-esquerda"
+          onclick="escolherVermelho()"
+          aria-label="Revelar a realidade - Pílula vermelha"
+        >
+          <span class="pulso-mao" aria-hidden="true"></span>
+          <div class="legenda-hover">
+            <span class="titulo-opcao">REVELAR A REALIDADE</span>
+            <span class="subtitulo-opcao">// romper a simulação</span>
+            <span class="linha-brilho"></span>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          class="gatilho-mao mao-direita"
+          onclick="escolherAzul()"
+          aria-label="Continuar no simulador - Pílula azul"
+        >
+          <span class="pulso-mao" aria-hidden="true"></span>
+          <div class="legenda-hover">
+            <span class="titulo-opcao">CONTINUAR NO SIMULADOR</span>
+            <span class="subtitulo-opcao">// seguir na ilusão</span>
+            <span class="linha-brilho"></span>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <div class="mascara-fundo"></div>
+  </main>
+
+  <!-- =========================================================
+       2. TELA DE TRANSIÇÃO: TERMINAL MATRIX
+       ========================================================= -->
+  <div id="tela-terminal" class="escondido">
+    <canvas id="chuva-matrix"></canvas>
+
+    <div class="painel-terminal">
+      <p id="terminal-linha-1"></p>
+      <p id="terminal-linha-2"></p>
+      <p id="terminal-linha-3"></p>
+      <p id="terminal-linha-4"></p>
+    </div>
+
+    <button type="button" class="btn-pular-terminal" onclick="abrirPortfolioMatrix()">
+      Pular animação →
+    </button>
+  </div>
+
+  <!-- =========================================================
+       3. PORTFÓLIO PRINCIPAL (TEMA CLARO OU TEMA MATRIX)
+       ========================================================= -->
+  <main id="tela-portfolio" class="escondido">
+    <!-- Fundo animado usado somente no tema Matrix -->
+    <canvas id="chuva-matrix-fundo" aria-hidden="true"></canvas>
+    <div class="matrix-scanlines" aria-hidden="true"></div>
+
+    <!-- Barra de navegação fixa no topo -->
+    <nav class="barra-navegacao">
+      <div class="navegacao-links">
+        <a href="#sobre" class="link-destaque">KESSYA</a>
+        <a href="#sobre" class="nav-secao ativo" data-secao="sobre">Sobre</a>
+        <a href="#habilidades" class="nav-secao" data-secao="habilidades">Habilidades</a>
+        <a href="#projetos" class="nav-secao" data-secao="projetos">Projetos</a>
+        <a href="#contato" class="nav-secao" data-secao="contato">Contato</a>
+        <button type="button" class="btn-retornar" onclick="voltarParaEscolha()">
+          Voltar à escolha
+        </button>
+      </div>
+    </nav>
+
+    <!-- Seção: Sobre Mim -->
+    <section id="sobre" class="secao secao-sobre">
+      <div class="texto-apresentacao">
+        <h1 class="nome-completo">KESSYA<br>WDANMYLLA</h1>
+        <p class="profissao">Fullstack Developer in Training</p>
+
+        <p class="biografia">
+          Me chamo Kessya Wdanmylla, tenho 22 anos e estou no último período da graduação em Análise e
+          Desenvolvimento de Sistemas, com foco em integrar o desenvolvimento backend com cibersegurança.
+          Minha base técnica inclui formação em Python pela Softex e a experiência prática no programa
+          Jovem Tech. Meus hobbies incluem
+          <span class="hobby-grupo"><span class="destaque-hobby hobby-1"><span class="hobby-emoji" aria-hidden="true">💻</span>programação</span>,</span>
+          <span class="hobby-grupo"><span class="destaque-hobby hobby-2"><span class="hobby-emoji" aria-hidden="true">🎨</span>desenho</span>,</span>
+          <span class="hobby-grupo"><span class="destaque-hobby hobby-3"><span class="hobby-emoji" aria-hidden="true">🎮</span>video game</span>,</span>
+          <span class="hobby-grupo"><span class="destaque-hobby hobby-4"><span class="hobby-emoji" aria-hidden="true">🎵</span>música</span>,</span>
+          <span class="destaque-hobby hobby-5"><span class="hobby-emoji" aria-hidden="true">⚽</span>esportes</span> e
+          <span class="hobby-grupo"><span class="destaque-hobby hobby-6"><span class="hobby-emoji" aria-hidden="true">🤝</span>ações voluntárias</span>.</span>
+          Sou apaixonada por aprender novas tecnologias e estou sempre em busca de desafios que me
+          permitam crescer profissionalmente.
+        </p>
+
+        <div class="acoes-hero">
+          <a href="#projetos" class="btn-cta-primario">Ver projetos →</a>
+          <a href="#contato" class="btn-cta-secundario">Entrar em contato</a>
+        </div>
+      </div>
+
+      <!-- Foto de perfil com flutuação e inclinação 3D -->
+      <div class="container-foto-perfil" id="container-foto-3d">
+        <div class="foto-flutuante-wrap">
+          <div class="foto-3d-palco" id="foto-3d-palco">
+            <div class="foto-aura" aria-hidden="true"></div>
+            <div class="foto-camada-img">
+              <img
+                src="fotos/sobremim_2.jpg"
+                alt="Foto de Kessya Wdanmylla"
+                class="foto-perfil"
+              >
+              <div class="foto-reflexo" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+        <div class="foto-sombra-chao" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- Seção: Habilidades & Tecnologias -->
+    <section id="habilidades" class="secao">
+      <h2 class="titulo-secao">// HABILIDADES &amp; TECNOLOGIAS</h2>
+
+      <div class="grade-habilidades">
+        <article class="cartao-habilidade">
+          <div class="skill-logos" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="38" height="38" fill="none">
+              <ellipse cx="24" cy="12" rx="15" ry="6" fill="#336791" fill-opacity="0.2" stroke="#336791" stroke-width="2.4"/>
+              <path d="M9 12v10c0 3.3 6.7 6 15 6s15-2.7 15-6V12" stroke="#336791" stroke-width="2.4"/>
+              <path d="M9 22v10c0 3.3 6.7 6 15 6s15-2.7 15-6V22" stroke="#336791" stroke-width="2.4"/>
+              <text x="24" y="25.5" text-anchor="middle" fill="#336791" font-family="monospace" font-size="8.5" font-weight="700">SQL</text>
+            </svg>
+          </div>
+          <h3>Banco de Dados</h3>
+          <p>Modelagem relacional, estruturação de tabelas, consultas SQL e persistência integrada ao backend.</p>
+        </article>
+
+        <article class="cartao-habilidade">
+          <div class="skill-logos" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="38" height="38">
+              <path fill="#3776AB" d="M23.8 5c-9.6 0-9 4.2-9 4.2v4.4h9.2v1.3H11.2S5 14.2 5 24s5.4 9.4 5.4 9.4h3.2v-4.6s-.2-5.4 5.3-5.4h9.1s5.1.1 5.1-4.9v-8.3S33.9 5 23.8 5zm-5 2.9a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2z"/>
+              <path fill="#FFD43B" d="M24.2 43c9.6 0 9-4.2 9-4.2v-4.4H24v-1.3h12.8S43 33.8 43 24s-5.4-9.4-5.4-9.4h-3.2v4.6s.2 5.4-5.3 5.4H20s-5.1-.1-5.1 4.9v8.3S14.1 43 24.2 43zm5-2.9a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0-3.2z"/>
+            </svg>
+          </div>
+          <h3>Python</h3>
+          <p>Desenvolvimento Backend, Programação Orientada a Objetos (POO), estruturas de dados e automação.</p>
+        </article>
+
+        <article class="cartao-habilidade">
+          <div class="skill-logos" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="36" height="36" fill="none">
+              <path d="M25.5 7c2.4 2.8-3.8 5.2-1.8 8.4 1.1 1.7 3.6 2.3 1.4 5.1" stroke="#E76F00" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M20.2 10.5c1.8 2-2.6 3.9-1.1 6.2.8 1.2 2.4 1.8.8 3.8" stroke="#E76F00" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M13 24h18v7a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7v-7z" fill="#5382A1" fill-opacity="0.18" stroke="#5382A1" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M31 25.5h3.2a3.5 3.5 0 0 1 0 7H31" stroke="#5382A1" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M10 41.5c5 1.8 19 1.8 26 0" stroke="#5382A1" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+            <svg viewBox="0 0 48 48" width="36" height="36" fill="none">
+              <path d="M24 4.5L40.5 14v20L24 43.5 7.5 34V14L24 4.5z" fill="#6DB33F"/>
+              <path d="M24 14v9" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M17.8 17.8a8.8 8.8 0 1 0 12.4 0" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Java &amp; Spring Boot</h3>
+          <p>Desenvolvimento backend com Java, Programação Orientada a Objetos, criação de APIs REST e arquitetura em camadas com Spring Boot.</p>
+        </article>
+
+        <article class="cartao-habilidade">
+          <div class="skill-logos" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="40" height="40" fill="none">
+              <rect x="12" y="19" width="4.8" height="4.4" rx="0.7" fill="#2496ED"/>
+              <rect x="17.8" y="19" width="4.8" height="4.4" rx="0.7" fill="#2496ED"/>
+              <rect x="23.6" y="19" width="4.8" height="4.4" rx="0.7" fill="#2496ED"/>
+              <rect x="29.4" y="19" width="4.8" height="4.4" rx="0.7" fill="#2496ED"/>
+              <rect x="17.8" y="13.6" width="4.8" height="4.4" rx="0.7" fill="#2496ED"/>
+              <rect x="23.6" y="13.6" width="4.8" height="4.4" rx="0.7" fill="#2496ED"/>
+              <rect x="29.4" y="13.6" width="4.8" height="4.4" rx="0.7" fill="#2496ED"/>
+              <rect x="23.6" y="8.2" width="4.8" height="4.4" rx="0.7" fill="#2496ED"/>
+              <path d="M6.5 25.5h30.2c1.2-2 2.8-3 4.8-2.8-.6 2.1-.2 3.8 1.2 4.8-1.6 1.5-3.6 1.9-5.8 1.6-2 7.2-8.2 11.4-16.8 11.4-9.2 0-14.2-4.8-14.2-12.6 0-.9.2-1.8.6-2.4z" fill="#2496ED"/>
+              <circle cx="15" cy="31" r="1.4" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <h3>Docker</h3>
+          <p>Containerização de aplicações, criação de Dockerfiles, padronização de ambientes de desenvolvimento e facilidade no deploy.</p>
+        </article>
+
+        <article class="cartao-habilidade">
+          <div class="skill-logos" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="36" height="36">
+              <path fill="#E34F26" d="M8 5l3 34 13 4 13-4 3-34H8z"/>
+              <path fill="#EF652A" d="M24 8v32.1l10.5-3.2L37 8H24z"/>
+              <path fill="#FFFFFF" d="M24 17.5h-7.8l-.5-5H24V8H11.2l1.3 14H24v-4.5zm0 12.2l-5.2-1.4-.3-3.8H14l.6 7.3L24 34.4v-4.7z"/>
+              <path fill="#EBEBEB" d="M24 17.5V22h5.3l-.5 6.3-4.8 1.4v4.7l9.4-2.6 1.2-14.3H24zm0-9.5v4.5h11.3l.4-4.5H24z"/>
+            </svg>
+            <svg viewBox="0 0 48 48" width="36" height="36">
+              <path fill="#1572B6" d="M8 5l3 34 13 4 13-4 3-34H8z"/>
+              <path fill="#33A9DC" d="M24 8v32.1l10.5-3.2L37 8H24z"/>
+              <path fill="#FFFFFF" d="M24 17.5h-9.8l.4 4.5H24v-4.5zm-10.6-5H24V8H13l.4 4.5zM24 29.7l-5.2-1.4-.3-3.8H14l.6 7.3L24 34.4v-4.7z"/>
+              <path fill="#EBEBEB" d="M24 17.5V22h5.4l-.5 6.3-4.9 1.4v4.7l9.4-2.6 1.3-14.3H24zm0-9.5v4.5h11.3l.4-4.5H24z"/>
+            </svg>
+          </div>
+          <h3>HTML5 &amp; CSS3</h3>
+          <p>Estruturação semântica moderna, layouts responsivos, Flexbox, Grid e interfaces acessíveis.</p>
+        </article>
+
+        <article class="cartao-habilidade">
+          <div class="skill-logos" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="38" height="38">
+              <rect x="4" y="4" width="40" height="40" rx="6" fill="#F7DF1E"/>
+              <text x="27" y="36" text-anchor="middle" fill="#121212" font-family="sans-serif" font-size="21" font-weight="800">JS</text>
+            </svg>
+          </div>
+          <h3>JavaScript &amp; DOM</h3>
+          <p>Lógica de programação, manipulação dinâmica do DOM, requisições assíncronas e animações na Web.</p>
+        </article>
+
+        <article class="cartao-habilidade">
+          <div class="skill-logos" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="36" height="36">
+              <path fill="#F05032" d="M43.4 21.8L26.2 4.6a3.1 3.1 0 0 0-4.4 0l-3.6 3.6 4.5 4.5a3.7 3.7 0 0 1 4.7 4.7l4.4 4.4a3.7 3.7 0 1 1-2.2 2.1l-4.1-4.1v10.7a3.7 3.7 0 1 1-3 0V19.6a3.7 3.7 0 0 1-2-4.8L16 10.3 4.6 21.8a3.1 3.1 0 0 0 0 4.4l17.2 17.2a3.1 3.1 0 0 0 4.4 0l17.2-17.2a3.1 3.1 0 0 0 0-4.4z"/>
+            </svg>
+            <svg viewBox="0 0 16 16" width="33" height="33" fill="currentColor">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
+            </svg>
+          </div>
+          <h3>Git &amp; GitHub</h3>
+          <p>Controle de versão, branching, fluxo de trabalho em equipe e documentação de repositórios.</p>
+        </article>
+
+        <article class="cartao-habilidade">
+          <div class="skill-logos" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="38" height="38" fill="none">
+              <path d="M24 5L9 11v12c0 10.2 6.4 17.7 15 20 8.6-2.3 15-9.8 15-20V11L24 5z" fill="#10B981" fill-opacity="0.16" stroke="#10B981" stroke-width="2.4" stroke-linejoin="round"/>
+              <rect x="18" y="22" width="12" height="10" rx="2" stroke="#10B981" stroke-width="2.2"/>
+              <path d="M20.5 22v-3a3.5 3.5 0 0 1 7 0v3" stroke="#10B981" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="24" cy="27" r="1.4" fill="#10B981"/>
+            </svg>
+          </div>
+          <h3>Cibersegurança</h3>
+          <p>Práticas de segurança no desenvolvimento de aplicações, proteção de dados e implementação de medidas preventivas.</p>
+        </article>
+
+        <article class="cartao-habilidade">
+          <div class="skill-logos" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="38" height="38" fill="none">
+              <path d="M12 24a12 12 0 0 1 20.5-8.5" stroke="#6366F1" stroke-width="2.6" stroke-linecap="round"/>
+              <polyline points="28 11 33 15.5 27.5 19" stroke="#6366F1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M36 24a12 12 0 0 1-20.5 8.5" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round"/>
+              <polyline points="20 37 15 32.5 20.5 29" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="24" cy="24" r="3" fill="#6366F1"/>
+            </svg>
+          </div>
+          <h3>Metodologias Ágeis &amp; Soft Skills</h3>
+          <p>Organização de projetos com Git, planejamento modular de tarefas, resolução de problemas e trabalho colaborativo em equipe.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Seção: Projetos -->
+    <section id="projetos" class="secao">
+      <div class="cabecalho-secao">
+        <h2 class="titulo-secao">// PROJETOS</h2>
+        <p class="subtitulo-secao">Clique na prévia de qualquer projeto para visualizar em tamanho ampliado.</p>
+      </div>
+
+      <div class="grade-projetos">
+        <article class="cartao-projeto">
+          <button
+            type="button"
+            class="projeto-preview-btn"
+            data-imagem="fotos/projetos/landing-jovem-tech.png"
+            data-titulo="LANDING PAGE — JOVEM TECH"
+            data-descricao="Desenvolvimento de página web responsiva e estruturada durante a formação no programa Jovem Tech."
+            data-site="https://projeto-lading-page-jovem-tech.vercel.app/"
+            data-github="https://github.com/altsnip3r/PROJETO-LADING-PAGE-JOVEM-TECH-"
+            aria-label="Ampliar prévia do projeto Landing Page Jovem Tech"
+          >
+            <img
+              src="fotos/projetos/landing-jovem-tech.png"
+              alt="Prévia do projeto Landing Page Jovem Tech"
+              class="projeto-thumb"
+              loading="lazy"
+            >
+            <span class="projeto-overlay">Ampliar prévia</span>
+          </button>
+
+          <div class="projeto-corpo">
+            <h3>LANDING PAGE — JOVEM TECH</h3>
+            <div class="projeto-tags" aria-label="Tecnologias utilizadas">
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>JavaScript</span>
+            </div>
+            <p>Desenvolvimento de página web responsiva e estruturada durante a formação no programa Jovem Tech.</p>
+            <div class="projeto-acoes">
+              <a href="https://projeto-lading-page-jovem-tech.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-acao-primario">Ver site →</a>
+              <a href="https://github.com/altsnip3r/PROJETO-LADING-PAGE-JOVEM-TECH-" target="_blank" rel="noopener noreferrer" class="btn-acao-secundario">Ver no GitHub →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="cartao-projeto">
+          <button
+            type="button"
+            class="projeto-preview-btn"
+            data-imagem="fotos/projetos/projeto-codestar.png"
+            data-titulo="PROJETO CODESTAR"
+            data-descricao="Aplicação focada em lógica de programação, algoritmos e boas práticas de versionamento com Git."
+            data-site="https://projeto-codestar.vercel.app/"
+            data-github="https://github.com/altsnip3r/PROJETO-CODESTAR"
+            aria-label="Ampliar prévia do Projeto CodeStar"
+          >
+            <img
+              src="fotos/projetos/projeto-codestar.png"
+              alt="Prévia do Projeto CodeStar"
+              class="projeto-thumb"
+              loading="lazy"
+            >
+            <span class="projeto-overlay">Ampliar prévia</span>
+          </button>
+
+          <div class="projeto-corpo">
+            <h3>PROJETO CODESTAR</h3>
+            <div class="projeto-tags" aria-label="Tecnologias utilizadas">
+              <span>Python</span>
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>Git</span>
+            </div>
+            <p>Aplicação focada em lógica de programação, algoritmos e boas práticas de versionamento com Git.</p>
+            <div class="projeto-acoes">
+              <a href="https://projeto-codestar.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-acao-primario">Ver site →</a>
+              <a href="https://github.com/altsnip3r/PROJETO-CODESTAR" target="_blank" rel="noopener noreferrer" class="btn-acao-secundario">Ver no GitHub →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="cartao-projeto">
+          <button
+            type="button"
+            class="projeto-preview-btn"
+            data-imagem="fotos/projetos/plataforma-concurso.png"
+            data-titulo="PLATAFORMA DE CONCURSO"
+            data-descricao="Gestão tática de rotina de estudos e metas físicas do TAF."
+            data-site="https://plataforma-concurso-dusky.vercel.app/"
+            data-github="https://github.com/altsnip3r/PLATAFORMA-CONCURSO"
+            aria-label="Ampliar prévia do projeto Plataforma de Concurso"
+          >
+            <img
+              src="fotos/projetos/plataforma-concurso.png"
+              alt="Prévia do projeto Plataforma de Concurso"
+              class="projeto-thumb"
+              loading="lazy"
+            >
+            <span class="projeto-overlay">Ampliar prévia</span>
+          </button>
+
+          <div class="projeto-corpo">
+            <h3>PLATAFORMA DE CONCURSO</h3>
+            <div class="projeto-tags" aria-label="Tecnologias utilizadas">
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>JavaScript</span>
+            </div>
+            <p>Gestão tática de rotina de estudos e metas físicas do TAF.</p>
+            <div class="projeto-acoes">
+              <a href="https://plataforma-concurso-dusky.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-acao-primario">Ver site →</a>
+              <a href="https://github.com/altsnip3r/PLATAFORMA-CONCURSO" target="_blank" rel="noopener noreferrer" class="btn-acao-secundario">Ver no GitHub →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="cartao-projeto">
+          <button
+            type="button"
+            class="projeto-preview-btn"
+            data-imagem="fotos/projetos/portfolio-jovem-tech.png"
+            data-titulo="PORTFOLIO JOVEM TECH"
+            data-descricao="Portfólio pessoal desenvolvido durante a formação no programa Jovem Tech."
+            data-site="https://portfolio-jovem-tech.vercel.app/"
+            data-github="https://github.com/altsnip3r/PORTFOLIO-JOVEM-TECH"
+            aria-label="Ampliar prévia do projeto Portfolio Jovem Tech"
+          >
+            <img
+              src="fotos/projetos/portfolio-jovem-tech.png"
+              alt="Prévia do projeto Portfolio Jovem Tech"
+              class="projeto-thumb"
+              loading="lazy"
+            >
+            <span class="projeto-overlay">Ampliar prévia</span>
+          </button>
+
+          <div class="projeto-corpo">
+            <h3>PORTFOLIO JOVEM TECH</h3>
+            <div class="projeto-tags" aria-label="Tecnologias utilizadas">
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>JavaScript</span>
+            </div>
+            <p>Portfólio pessoal desenvolvido durante a formação no programa Jovem Tech.</p>
+            <div class="projeto-acoes">
+              <a href="https://portfolio-jovem-tech.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-acao-primario">Ver site →</a>
+              <a href="https://github.com/altsnip3r/PORTFOLIO-JOVEM-TECH" target="_blank" rel="noopener noreferrer" class="btn-acao-secundario">Ver no GitHub →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="cartao-projeto">
+          <button
+            type="button"
+            class="projeto-preview-btn"
+            data-imagem="fotos/projetos/associacao-itaqui-bacanga.png"
+            data-titulo="ASSOCIAÇÃO COMUNITÁRIA ITAQUI BACANGA"
+            data-descricao="Projeto integrador desenvolvido por alunos do IFMA SJR/SOFTEX. O sistema permite o gerenciamento de associados, usuários, materiais, registros, finanças, pagamentos, notificações, relatórios e configurações."
+            data-site="https://ifmasjr-softex-projeto-integrador.vercel.app/"
+            data-github="https://github.com/altsnip3r/ASSOCIAÇÃO-COMUNITÁRIA-ITAQUI-BACANGA"
+            aria-label="Ampliar prévia do projeto Associação Comunitária Itaqui Bacanga"
+          >
+            <img
+              src="fotos/projetos/associacao-itaqui-bacanga.png"
+              alt="Prévia do projeto Associação Comunitária Itaqui Bacanga"
+              class="projeto-thumb"
+              loading="lazy"
+            >
+            <span class="projeto-overlay">Ampliar prévia</span>
+          </button>
+
+          <div class="projeto-corpo">
+            <h3>ASSOCIAÇÃO COMUNITÁRIA ITAQUI BACANGA</h3>
+            <div class="projeto-tags" aria-label="Tecnologias utilizadas">
+              <span>Fullstack</span>
+              <span>SQL</span>
+              <span>JavaScript</span>
+            </div>
+            <p>Projeto integrador desenvolvido por alunos do IFMA SJR/SOFTEX. O sistema permite o gerenciamento de associados, usuários, materiais, registros, finanças, pagamentos, notificações, relatórios e configurações.</p>
+            <div class="projeto-acoes">
+              <a href="https://ifmasjr-softex-projeto-integrador.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-acao-primario">Ver site →</a>
+              <a href="https://github.com/altsnip3r/ASSOCIAÇÃO-COMUNITÁRIA-ITAQUI-BACANGA" target="_blank" rel="noopener noreferrer" class="btn-acao-secundario">Ver no GitHub →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Seção: Contato -->
+    <section id="contato" class="secao">
+      <h2 class="titulo-secao">// CONTATO</h2>
+
+      <div class="grade-contatos">
+        <a href="mailto:kessyawdanmylla@gmail.com" target="_blank" rel="noopener noreferrer" class="cartao-contato">
+          <strong>
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/>
+            </svg>
+            E-mail
+          </strong>
+          <span>kessyawdanmylla@gmail.com</span>
+        </a>
+
+        <a href="https://github.com/altsnip3r" target="_blank" rel="noopener noreferrer" class="cartao-contato">
+          <strong>
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
+            </svg>
+            GitHub
+          </strong>
+          <span>github.com/altsnip3r</span>
+        </a>
+
+        <a href="https://www.linkedin.com/in/kessya-wdanmylla/" target="_blank" rel="noopener noreferrer" class="cartao-contato">
+          <strong>
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/>
+            </svg>
+            LinkedIn
+          </strong>
+          <span>linkedin.com/in/kessya-wdanmylla</span>
+        </a>
+
+        <a href="https://wa.me/5598981020273?text=Ol%C3%A1%20Kessya!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer" class="cartao-contato">
+          <strong>
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.57 6.57 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.17-.478 1.338-.94.166-.462.166-.856.116-.94-.048-.083-.182-.133-.38-.232"/>
+            </svg>
+            WhatsApp
+          </strong>
+          <span>Enviar mensagem</span>
+        </a>
+
+        <a href="https://discord.com/users/altsnip3r" target="_blank" rel="noopener noreferrer" class="cartao-contato">
+          <strong>
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a8.8 8.8 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.024c.084-.063.168-.129.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .052.007c.08.066.164.132.248.195a.05.05 0 0 1-.004.09 8.8 8.8 0 0 1-1.249.597.05.05 0 0 0-.018.057c.36.699.722 1.3 1.18 1.33a.05.05 0 0 0 .055.019 13.3 13.3 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.034.034 0 0 0-.02-.019M5.36 9.689c-.771 0-1.404-.707-1.404-1.57 0-.865.618-1.57 1.404-1.57.79 0 1.413.712 1.404 1.57 0 .863-.618 1.57-1.404 1.57zm5.28 0c-.771 0-1.404-.707-1.404-1.57 0-.865.618-1.57 1.404-1.57.79 0 1.413.712 1.404 1.57 0 .863-.618 1.57-1.404 1.57z"/>
+            </svg>
+            Discord
+          </strong>
+          <span>entrar em contato</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="rodape-pagina">
+      <p>© 2026 Kessya Wdanmylla — Desenvolvedora Fullstack</p>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       4. MODAL DE PRÉVIA AMPLIADA DOS PROJETOS
+       ========================================================= -->
+  <div id="modal-preview" class="modal-preview escondido" role="dialog" aria-modal="true" aria-labelledby="modal-preview-titulo" aria-hidden="true">
+    <div class="modal-preview-caixa">
+      <div class="modal-preview-barra">
+        <span>PRÉVIA DO PROJETO</span>
+        <button type="button" class="modal-preview-fechar" onclick="fecharPreviewProjeto()" aria-label="Fechar prévia do projeto">×</button>
+      </div>
+
+      <div class="modal-preview-conteudo">
+        <img id="modal-preview-img" src="" alt="" class="modal-preview-img">
+        <div class="modal-preview-info">
+          <h3 id="modal-preview-titulo"></h3>
+          <p id="modal-preview-descricao"></p>
+          <div class="modal-preview-acoes">
+            <a id="modal-preview-site" href="#" target="_blank" rel="noopener noreferrer" class="btn-acao-primario">Abrir site ao vivo →</a>
+            <a id="modal-preview-github" href="#" target="_blank" rel="noopener noreferrer" class="btn-acao-secundario">Ver no GitHub →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
